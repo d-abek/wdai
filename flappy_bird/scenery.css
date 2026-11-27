@@ -1,0 +1,118 @@
+.scenery,
+.preview-pipes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.scenery {
+  background-color: #4ec0ca;
+  background-image: url("assets/scenery/cloud.png"), url("assets/scenery/wisp.png"),
+    url("assets/scenery/cloud.png"), url("assets/scenery/wisp.png");
+  background-repeat: no-repeat;
+  background-size: 75px 24px, 49px 15px, 100px 32px, 66px 20px;
+  background-position: 2% 37%, 28% 16%, 73% 25%, 98% 47%;
+}
+
+.scenery::before,
+.scenery::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  background-repeat: repeat-x;
+}
+
+.scenery::before {
+  bottom: 30px;
+  height: 132px;
+  background-image: url("assets/Flappy Bird/background-day.png");
+  background-size: 432px 768px;
+  background-position: center bottom -180px;
+}
+
+.scenery::after {
+  bottom: 0;
+  height: 30px;
+  background: #ded895 url("assets/Flappy Bird/base.png") repeat-x left top;
+  background-size: 336px 112px;
+}
+
+#board[data-phase="playing"] .scenery::after {
+  animation: ground-scroll 1.6s linear infinite;
+}
+
+@keyframes ground-scroll {
+  to { background-position-x: -336px; }
+}
+
+.preview-pipes[hidden] {
+  display: none;
+}
+
+.preview-pipes {
+  bottom: 30px;
+}
+
+.pipe-pair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(42px, 5.1vw, 70px);
+}
+
+.pipe-pair::before,
+.pipe-pair::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: url("assets/Flappy Bird/pipe-green.png") no-repeat center top / 100% auto;
+}
+
+.pipe-pair::before {
+  top: 0;
+  height: var(--upper-pipe);
+  transform: scaleY(-1);
+}
+
+.pipe-pair::after {
+  bottom: 0;
+  height: var(--lower-pipe);
+}
+
+.pipe-left {
+  left: 7.5%;
+  --upper-pipe: 22%;
+  --lower-pipe: 34%;
+}
+
+.pipe-right {
+  right: 7.5%;
+  --upper-pipe: 32%;
+  --lower-pipe: 22%;
+}
+
+@media (max-width: 650px) {
+  .scenery {
+    background-size: 50px 16px, 33px 10px, 75px 24px, 33px 10px;
+    background-position: 0 40%, 23% 16%, 80% 29%, 100% 52%;
+  }
+
+  .scenery::before {
+    height: 91px;
+    background-size: 288px 512px;
+    background-position: center bottom -120px;
+  }
+
+  .pipe-left { left: 1.5%; }
+  .pipe-right { right: 1.5%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #board[data-phase="playing"] .scenery::after {
+    animation: none;
+  }
+}

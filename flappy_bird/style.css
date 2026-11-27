@@ -1,0 +1,113 @@
+@font-face {
+  font-family: "Arcade Flight";
+  src: url("assets/arcade.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #322b40;
+  --pixel: "Arcade Flight", "Courier New", monospace;
+  --mono: "Consolas", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { background: #4ec0ca; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, #board:focus-visible { outline: 3px solid #7140c9; outline-offset: 4px; }
+button:disabled { cursor: default; }
+svg { width: 1.25em; height: 1.25em; flex: none; }
+.symbol-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+h2 { margin: 0; }
+.game-controls {
+  position: absolute; z-index: 3; top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left)); display: flex; gap: 8px;
+}
+.game-controls button {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  background: #fff9df; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+}
+.game-controls button:hover { background: #ffeab0; }
+.game-controls button:active, .play-button:active { transform: translate(2px, 2px); box-shadow: none; }
+.game-controls svg { width: 17px; height: 17px; }
+#board {
+  position: relative; isolation: isolate; width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
+  background: #4ec0ca; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+#board:focus-visible { outline-offset: -4px; }
+#flight { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.score-hud {
+  position: absolute; z-index: 3; top: max(15px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); color: var(--ink);
+  display: flex; align-items: center; gap: 10px; padding: 6px 10px;
+  border: 2px solid var(--ink); background: #fff9df; box-shadow: 2px 2px 0 #38403f;
+}
+.score-hud span { font: bold 10px/1 var(--mono); letter-spacing: 1px; }
+.score-hud strong { font: 21px/1 var(--pixel); letter-spacing: .4px; }
+.boost-hud {
+  position: absolute; z-index: 3; left: max(14px, env(safe-area-inset-left)); top: calc(max(14px, env(safe-area-inset-top)) + 49px); padding: 6px 10px; color: #30213f;
+  font: bold 13px/1 var(--mono); background: #fff4b4; border: 2px solid var(--ink);
+}
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.welcome { padding-bottom: 12px; pointer-events: none; }
+.welcome-art { position: relative; width: clamp(278px, 34vw, 478px); margin-bottom: 20px; text-align: center; }
+.title-art { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.bird-art { position: relative; width: 87px; height: 53px; margin: 0 auto 4px; animation: hover-bird 1.5s steps(12) infinite; }
+.welcome-bird {
+  display: block; position: absolute; inset: 0 0 auto auto; width: 68px; height: 48px;
+  background: url("assets/Flappy Bird/yellowbird-midflap.png") center/contain no-repeat;
+  transform: rotate(-6deg); image-rendering: pixelated; animation: welcome-flap .46s steps(1) infinite;
+}
+.speed-marks, .speed-marks::before, .speed-marks::after { position: absolute; display: block; background: #eff9d8; height: 3px; }
+.speed-marks { width: 14px; left: -1px; top: 27px; }
+.speed-marks::before { content: ""; width: 16px; left: 6px; top: -9px; }
+.speed-marks::after { content: ""; width: 9px; left: 7px; top: 9px; }
+.spark { position: absolute; color: #fff0a4; shape-rendering: crispEdges; }
+.s1 { width: 19px; height: 19px; left: 19%; top: 17px; }
+.s2 { width: 13px; height: 13px; right: 20%; top: 36px; color: #fffadb; }
+.s3 { width: 9px; height: 9px; left: 24%; top: 6px; color: #fffae4; }
+@keyframes hover-bird { 50% { transform: translateY(-4px); } }
+@keyframes welcome-flap {
+  0%, 100% { background-image: url("assets/Flappy Bird/yellowbird-upflap.png"); }
+  25%, 75% { background-image: url("assets/Flappy Bird/yellowbird-midflap.png"); }
+  50% { background-image: url("assets/Flappy Bird/yellowbird-downflap.png"); }
+}
+.play-button {
+  position: relative; pointer-events: auto; display: inline-flex; justify-content: center; align-items: center;
+  min-height: 45px; gap: 11px; padding: 10px 21px; color: white; background: #8053bb;
+  border: 3px solid var(--ink); box-shadow: inset 0 2px 0 #b99adb, 3px 3px 0 var(--ink);
+  font: 20px/1.1 var(--pixel); text-shadow: 1px 1px #563978;
+}
+.play-button:hover { background: #7142ad; }
+.play-button svg { width: 15px; height: 15px; }
+.start-hint { display: flex; align-items: center; gap: 6px; margin-top: 13px; font: 600 12px/1 var(--mono); color: #253f45; }
+kbd { font: 600 11px/1 var(--mono); background: #fffaf0; border: 1px solid #786f7b; border-bottom-width: 2px; border-radius: 3px; padding: 3px 6px; color: #4b4052; }
+.start-hint kbd { background: #fffce3; color: #364951; border-color: #456666; }
+.message-layer { z-index: 2; background: rgb(45 45 58 / 22%); padding: 40px 12px 12px; }
+.message-box { background: #fffbeb; text-align: center; }
+.message-box { padding: 18px 24px 15px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 #46374d; min-width: min(315px, 96%); }
+.message-box h2 { font: 31px/1.2 var(--pixel); }
+.message-box .result-cup { width: 28px; height: 28px; }
+.results-grid { display: flex; justify-content: center; margin: 12px 0 16px; }
+.results-grid > div { display: grid; gap: 6px; flex: 1; padding: 0 8px; }
+.results-grid > div + div { border-left: 1px solid #d5c9b7; }
+.results-grid span { font: 11px/1.2 var(--mono); }
+.results-grid strong { font: 21px/1 var(--pixel); }
+#board[data-phase="paused"] .message-box h2 { margin: 0 0 18px; }
+.text-button { display: block; margin: 11px auto 0; padding: 3px; background: none; border: 0; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 630px) {
+  .welcome-art { width: min(67vw, 310px); }
+  .play-button { font-size: 18px; }
+}
+@media (max-height: 360px) {
+  .bird-art { display: none; }
+  .welcome-art { width: min(45vw, 290px); margin-bottom: 10px; }
+  .message-box { padding: 8px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .bird-art, .welcome-bird { animation: none; } }
+.touch-hint { display: none; }
+@media (pointer: coarse) {
+  .keyboard-hint { display: none; }
+  .touch-hint { display: inline-flex; }
+}
