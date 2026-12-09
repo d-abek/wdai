@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #222;
+  background: white;
+  font: 1rem/1.5 "Segoe UI", Arial, sans-serif;
+}
+
+main { max-width: 56rem; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin: 1rem 0; font-size: 1.75rem; }
+ul { padding-left: 1.5rem; }
+li + li { margin-top: .5rem; }
+button, input, select { font: inherit; max-width: 100%; }
+button, select { padding: .2rem .55rem; }
+input[type="text"], input[type="search"] { padding: .2rem .4rem; }
+form { display: grid; justify-items: start; gap: .75rem; }
+form input[type="text"] { display: block; width: 8rem; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; }
+.controls label { display: grid; }
+#czas { font-size: 2rem; font-variant-numeric: tabular-nums; margin: .5rem 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { border: 1px solid #bbb; padding: .5rem; text-align: left; overflow-wrap: anywhere; }
+th { background: #f4f4f4; }
+td img { display: block; width: clamp(3rem, 10vw, 5rem); height: auto; }

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produkty z API</title>
+  <link rel="stylesheet" href="cwiczenia.css">
+  <script src="produkty.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="index.html">Strona główna</a>
+    <h1>Produkty z API</h1>
+    <div class="controls">
+      <label>Szukaj w tytule lub opisie
+        <input type="search" id="fraza">
+      </label>
+      <label>Sortuj według tytułu
+        <select id="kolejnosc">
+          <option value="original">Oryginalna kolejność</option>
+          <option value="asc">Rosnąco</option>
+          <option value="desc">Malejąco</option>
+        </select>
+      </label>
+    </div>
+    <p id="komunikat" role="status">Pobieranie produktów…</p>
+    <table aria-label="Produkty">
+      <thead><tr><th scope="col">Zdjęcie</th><th scope="col">Tytuł</th><th scope="col">Opis</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+</body>
+</html>

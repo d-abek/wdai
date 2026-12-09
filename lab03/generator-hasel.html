@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generator haseł</title>
+  <link rel="stylesheet" href="cwiczenia.css">
+  <script src="generator-hasel.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="index.html">Strona główna</a>
+    <h1>Generator haseł</h1>
+    <form>
+      <label>Minimalna długość hasła
+        <input id="minimum" type="text" inputmode="numeric" pattern="[0-9]+" value="8" required>
+      </label>
+      <label>Maksymalna długość hasła
+        <input id="maksimum" type="text" inputmode="numeric" pattern="[0-9]+" value="16" required>
+      </label>
+      <label><input id="wielkie" type="checkbox"> Wielkie litery</label>
+      <label><input id="specjalne" type="checkbox"> Znaki specjalne</label>
+      <button type="submit">Wygeneruj hasło</button>
+    </form>
+  </main>
+</body>
+</html>

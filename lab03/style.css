@@ -107,6 +107,7 @@ kbd { font: 600 11px/1 var(--mono); background: #fffaf0; border: 1px solid #786f
 }
 @media (prefers-reduced-motion: reduce) { .bird-art, .welcome-bird { animation: none; } }
 .touch-hint { display: none; }
+.menu-link { margin-top: 12px; color: var(--ink); pointer-events: auto; font-size: 14px; }
 @media (pointer: coarse) {
   .keyboard-hint { display: none; }
   .touch-hint { display: inline-flex; }
