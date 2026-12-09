@@ -1,63 +1,46 @@
 <!doctype html>
-<html lang="en-US">
-
-  <head>
-
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link href="style.css" rel="stylesheet" />
-    <title>WDAI :] - Galeria</title>
-    
-    <!-- custom font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-  
-  </head>
-  
-<body class="main-page">
-
-    <main class="main-content">
-
-        <nav class="menu">
-
-            <header class="menu-title">Menu</header>
-
-            <ol class="main-page-list">
-                <li>
-                    <a href="article.html">
-                        Artykuł
-                    </a>
-                </li>
-
-                <li>
-                    <a href="gallery.html">
-                        Galeria
-                    </a>
-                </li>
-
-                <li>
-                    <a href="contact.html">
-                        Kontakt
-                    </a>
-                </li>
-            </ol>
-        </nav>
-
-    <section class="gallery">
-        <img src="img/peter.png" class="peter" alt="Peter">
-        <img src="img/brian.jpg" class="brian" alt="Brian">
-        <img src="img/stewie.png" class="stewie" alt="Stewie">
-        <img src="img/quagmire.png" class="quagmire" alt="Quagmire">
-        <video src="img/filmik.mp4" autoplay muted loop></video>
-    </section>
-
-    </main>
-
-    <footer class="signature">
-        Hubert Dąbek
-    </footer>
-
-  </body>
-
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FamilyGuy TV – polski przewodnik fanowski po Family Guy. Poznaj Griffinów, obejrzyj galerię i zajrzyj na Spooner Street.">
+  <title>Galeria · FamilyGuy TV</title>
+  <link rel="icon" href="img/tv.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header class="masthead"><div class="wrap mast-inner">
+    <a class="brand" href="index.html" aria-label="FamilyGuy TV – strona główna"><span class="brand-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="m8 2 4 5 5-5M7 17h6m4-6v2"/></svg></span><span class="brand-title">FamilyGuy<span>TV</span></span></a>
+    <nav aria-label="Menu główne"><a href="index.html">Start</a><a href="article.html">O serialu</a><a href="gallery.html" aria-current="page">Galeria</a><a href="contact.html">Kontakt</a></nav>
+    <div class="station"><span class="on-air" aria-hidden="true"></span><span>FamilyGuy, RI</span><time class="clock" aria-label="Czas lokalny w FamilyGuy" hidden></time></div>
+  </div></header>
+  <main id="tresc" class="wrap"><header class="page-intro"><p class="eyebrow"><span></span> Archiwum FamilyGuy TV</p><h1>Galeria<span>.</span></h1><p>Otwórz kartę bohatera, poznaj jego historię i zapisz ulubione postacie.</p></header>
+    <section aria-labelledby="photos"><div class="section-head"><h2 id="photos">Portrety postaci</h2><div class="filters" hidden aria-label="Filtr galerii"><button type="button" data-filter="all" aria-pressed="true">Wszystkie</button><button type="button" data-filter="saved" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 2.8 5.9 6.5 1-4.7 4.6 1.1 6.5-5.7-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1z"/></svg> Ulubione</button></div></div><div class="cast-grid"><article class="cast-card peter" data-character="peter">
+          <div class="portrait"><img src="img/peter.png" alt="Peter Griffin" loading="lazy"></div>
+          <div class="card-caption"><div><h3>Peter Griffin</h3><p>Głowa rodziny</p></div><button hidden class="detail-button" type="button" aria-label="Otwórz profil postaci Peter Griffin"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <p class="bio" hidden>Peter najchętniej dzieli czas między kanapę a pub Pod Pijanym Małżem. Potrzeba wyjątkowo niewiele, żeby zwykły wypad z przyjaciółmi zamienił w przygodę całego miasta.</p>
+        </article>
+        <article class="cast-card stewie" data-character="stewie">
+          <div class="portrait"><img src="img/stewie.png" alt="Stewie Griffin" loading="lazy"></div>
+          <div class="card-caption"><div><h3>Stewie Griffin</h3><p>Mały geniusz</p></div><button hidden class="detail-button" type="button" aria-label="Otwórz profil postaci Stewie Griffin"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <p class="bio" hidden>Ma misia o imieniu Rupert, własny wehikuł czasu i dość ambitne plany jak na kogoś, kto wciąż je w krzesełku dla dzieci. W podróż najchętniej zabiera Briana.</p>
+        </article>
+        <article class="cast-card brian" data-character="brian">
+          <div class="portrait"><img src="img/brian-portrait.png" alt="Brian Griffin" loading="lazy"></div>
+          <div class="card-caption"><div><h3>Brian Griffin</h3><p>Pisarz na czterech łapach</p></div><button hidden class="detail-button" type="button" aria-label="Otwórz profil postaci Brian Griffin"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <p class="bio" hidden>Rodzinny pies ma słabość do literatury i długich dyskusji. Zwykle próbuje przemówić Peterowi do rozsądku, chociaż sam też świetnie potrafi wpakować się w kłopoty.</p>
+        </article>
+        <article class="cast-card quagmire" data-character="quagmire">
+          <div class="portrait"><img src="img/quagmire.png" alt="Glenn Quagmire" loading="lazy"></div>
+          <div class="card-caption"><div><h3>Glenn Quagmire</h3><p>Sąsiad z naprzeciwka</p></div><button hidden class="detail-button" type="button" aria-label="Otwórz profil postaci Glenn Quagmire"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <p class="bio" hidden>Pilot z charakterystycznym podbródkiem i kolekcją hawajskich koszul. Po pracy spotkasz go w pubie, gdzie razem z Joem i Clevelandem wysłuchuje pomysłów Petera.</p>
+        </article></div><p class="empty" hidden>Twoja kolekcja jest jeszcze pusta. Otwórz kartę postaci w zakładce „Wszystkie” i dodaj ją do ulubionych.</p></section>
+    <section class="video-section"><p class="eyebrow"><span></span> Na ekranie</p><h2>Film z FamilyGuy</h2><video controls playsinline preload="none" poster="img/family_guy_2.png" aria-label="Film z galerii FamilyGuy TV"><source src="img/filmik.mp4" type="video/mp4">Twoja przeglądarka nie obsługuje odtwarzacza. <a href="img/filmik.mp4">Pobierz film</a>.</video></section><dialog id="profile" aria-labelledby="profile-name"><button class="close" type="button" aria-label="Zamknij profil"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button><div class="profile-picture portrait"><img alt=""></div><div class="profile-copy"><span class="eyebrow">Karta postaci</span><h2 id="profile-name"></h2><p id="profile-bio"></p><button class="button secondary favorite" type="button" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 2.8 5.9 6.5 1-4.7 4.6 1.1 6.5-5.7-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1z"/></svg><span>Dodaj do ulubionych</span></button></div></dialog></main>
+  <footer><div class="wrap footer-inner"><span class="footer-brand"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="m8 2 4 5 5-5M7 17h6m4-6v2"/></svg> FamilyGuy TV</span><span>Fanowska strona o Family Guy</span><span>Autor · <strong>Hubert Dąbek</strong></span></div></footer>
+</body>
 </html>

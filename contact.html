@@ -1,80 +1,31 @@
 <!doctype html>
-<html lang="en-US">
-
-  <head>
-
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link href="style.css" rel="stylesheet" />
-    <title>WDAI - Strona Główna :]</title>
-    
-    <!-- custom font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-
-  </head>
-
-  <body class="main-page">
-
-    <main class="main-content">
-
-        <nav class="menu">
-
-            <header class="menu-title">Menu</header>
-
-            <ol class="main-page-list">
-                <li>
-                    <a href="article.html">
-                        Artykuł
-                    </a>
-                </li>
-
-                <li>
-                    <a href="gallery.html">
-                        Galeria
-                    </a>
-                </li>
-
-                <li>
-                    <a href="contact.html">
-                        Kontakt
-                    </a>
-                </li>
-            </ol>
-        </nav>
-
-        <form class="contact-form">
-            <h1 class="article-heading"> Formulaż kontaktowy </h1>
-            
-            <label for="email">Adres email</label>
-            <input id="email" name="email">
-
-            <label for="email">Temat wiadomości</label>
-            <select id="topics" name="topics">
-                <option>Dotacja</option>
-                <option>Jeszcze większa dotacja</option>
-                <option>Zażalenie</option>
-            </select>
- 
-            <label for="message">Treść wiadomości</label>
-            <textarea id="message" name="message">
-                
-            </textarea>
-
-            <button class="article-heading">
-                Wyślij wiadomość
-            </button>
-
-
-        </form>
-
-    </main>
-
-    <footer class="signature">
-        Hubert Dąbek
-    </footer>
-
-  </body>
-  
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FamilyGuy TV – polski przewodnik fanowski po Family Guy. Poznaj Griffinów, obejrzyj galerię i zajrzyj na Spooner Street.">
+  <title>Kontakt · FamilyGuy TV</title>
+  <link rel="icon" href="img/tv.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header class="masthead"><div class="wrap mast-inner">
+    <a class="brand" href="index.html" aria-label="FamilyGuy TV – strona główna"><span class="brand-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="m8 2 4 5 5-5M7 17h6m4-6v2"/></svg></span><span class="brand-title">FamilyGuy<span>TV</span></span></a>
+    <nav aria-label="Menu główne"><a href="index.html">Start</a><a href="article.html">O serialu</a><a href="gallery.html">Galeria</a><a href="contact.html" aria-current="page">Kontakt</a></nav>
+    <div class="station"><span class="on-air" aria-hidden="true"></span><span>FamilyGuy, RI</span><time class="clock" aria-label="Czas lokalny w FamilyGuy" hidden></time></div>
+  </div></header>
+  <main id="tresc" class="wrap"><header class="page-intro"><p class="eyebrow"><span></span> Poczta widzów</p><h1>Kontakt<span>.</span></h1><p>Masz pomysł na galerię albo pytanie o serial? Napisz do FamilyGuy TV.</p></header>
+    <div class="contact-grid"><form id="contact-form" method="post"><h2>Twoja wiadomość</h2>
+      <label for="email">E-mail</label><input id="email" name="email" type="text" inputmode="email" autocomplete="email" required maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" placeholder="np. peter@example.com">
+      <label for="topic">Temat wiadomości</label><select id="topic" name="topic" required><option value="">Wybierz temat</option><option>Pytanie o serial</option><option>Pomysł na galerię</option><option>Uwagi do strony</option><option>Inny temat</option></select>
+      <label for="message">Wiadomość</label><textarea id="message" name="message" placeholder="O czym chcesz nam napisać?" required rows="5" maxlength="4000"></textarea>
+      <input class="button primary" type="submit" value="Wyślij" disabled><noscript>Włącz JavaScript, aby przygotować wiadomość.</noscript><p class="form-status" role="status"></p><a class="text-link download" hidden download="wiadomosc-FamilyGuy-tv.txt">Pobierz wiadomość (.txt)</a></form>
+      <aside class="contact-note"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></svg><h2>Skrzynka demonstracyjna</h2><p>Po wybraniu „Wyślij” możesz pobrać treść jako plik tekstowy. Adres e-mail i wiadomość pozostają w Twojej przeglądarce.</p></aside></div></main>
+  <footer><div class="wrap footer-inner"><span class="footer-brand"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="m8 2 4 5 5-5M7 17h6m4-6v2"/></svg> FamilyGuy TV</span><span>Fanowska strona o Family Guy</span><span>Autor · <strong>Hubert Dąbek</strong></span></div></footer>
+</body>
 </html>
