@@ -1,0 +1,68 @@
+# W każdym chronionym żądaniu zastąp WKLEJ_TOKEN wartością token z logowania.
+# Każde 0 w adresie lub polu ID zastąp odpowiednim numerem z odpowiedzi API.
+
+### Zarejestruj użytkownika (tylko dla nowego adresu)
+POST http://127.0.0.1:3003/api/register
+Content-Type: application/json
+
+{
+  "email": "user1@test.pl",
+  "password": "Ksiazki-2026"
+}
+
+### Zaloguj się
+POST http://127.0.0.1:3003/api/login
+Content-Type: application/json
+
+{
+  "email": "user1@test.pl",
+  "password": "Ksiazki-2026"
+}
+
+### Dodaj książkę
+POST http://127.0.0.1:3001/api/books
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTcwMDIxMjYsImV4cCI6MTc5NzAwNTcyNiwic3ViIjoiMiJ9.IR91_5Ad6rK4YIBfUMemgIKeFg7tYTGJf4-9wvjP7DE
+Content-Type: application/json
+
+{
+  "title": "Harry Potter",
+  "author": "Rowling",
+  "year": 2002
+}
+
+### Pobierz wszystkie książki
+GET http://127.0.0.1:3001/api/books
+
+### Pobierz dodaną książkę
+GET http://127.0.0.1:3001/api/books/3
+
+### Złóż zamówienie
+POST http://127.0.0.1:3002/api/orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTcwMDIxMjYsImV4cCI6MTc5NzAwNTcyNiwic3ViIjoiMiJ9.IR91_5Ad6rK4YIBfUMemgIKeFg7tYTGJf4-9wvjP7DE
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "bookId": 3,
+  "quantity": 1
+}
+
+### Zmień liczbę egzemplarzy
+PATCH http://127.0.0.1:3002/api/orders/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTcwMDIxMjYsImV4cCI6MTc5NzAwNTcyNiwic3ViIjoiMiJ9.IR91_5Ad6rK4YIBfUMemgIKeFg7tYTGJf4-9wvjP7DE
+Content-Type: application/json
+
+{
+  "quantity": 2
+}
+
+### Pobierz zamówienia użytkownika po zmianie
+GET http://127.0.0.1:3002/api/orders/2
+
+### Usuń zamówienie
+DELETE http://127.0.0.1:3002/api/orders/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTcwMDIxMjYsImV4cCI6MTc5NzAwNTcyNiwic3ViIjoiMiJ9.IR91_5Ad6rK4YIBfUMemgIKeFg7tYTGJf4-9wvjP7DE
+
+### Usuń książkę
+DELETE http://127.0.0.1:3001/api/books/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTcwMDIxMjYsImV4cCI6MTc5NzAwNTcyNiwic3ViIjoiMiJ9.IR91_5Ad6rK4YIBfUMemgIKeFg7tYTGJf4-9wvjP7DE
