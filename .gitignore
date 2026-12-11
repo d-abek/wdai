@@ -1,2 +1,4 @@
 .DS_Store
 __MACOSX/
+lab04/.venv/
+lab04/__pycache__/
